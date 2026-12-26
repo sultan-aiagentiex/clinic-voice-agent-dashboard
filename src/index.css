@@ -1,0 +1,131 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens, as HSL channels.
+ * One neutral ramp and thin lines. Colour only means something: green is fine,
+ * amber needs a look, red is urgent or missed. Numbers and small labels are in mono.
+ */
+@layer base {
+  :root {
+    --background: 60 11% 96%;
+    --foreground: 220 9% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 9% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 9% 7%;
+
+    /* Buttons and selected items use the text colour, reversed */
+    --primary: 220 9% 7%;
+    --primary-foreground: 60 11% 98%;
+
+    --secondary: 60 10% 94%;
+    --secondary-foreground: 220 9% 7%;
+
+    --muted: 60 10% 94%;
+    --muted-foreground: 217 6% 38%;
+
+    --accent: 60 10% 94%;
+    --accent-foreground: 220 9% 7%;
+
+    --destructive: 6 63% 44%;
+    --destructive-foreground: 60 11% 98%;
+    --success: 156 78% 25%;
+    --warning: 38 100% 28%;
+
+    --border: 60 8% 88%;
+    --input: 60 6% 53%;
+    --edge: 60 6% 76%;
+    --ring: 220 9% 7%;
+
+    --chart: 220 9% 7%;
+    --chart-follow-up: 217 5% 58%;
+    --chart-emergency: 6 63% 44%;
+
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --background: 220 12% 5%;
+    --foreground: 220 9% 94%;
+
+    --card: 216 13% 8%;
+    --card-foreground: 220 9% 94%;
+
+    --popover: 216 13% 8%;
+    --popover-foreground: 220 9% 94%;
+
+    /* Buttons and selected items use the text colour, reversed */
+    --primary: 220 9% 94%;
+    --primary-foreground: 220 12% 5%;
+
+    --secondary: 214 13% 11%;
+    --secondary-foreground: 220 9% 94%;
+
+    --muted: 214 13% 11%;
+    --muted-foreground: 216 7% 60%;
+
+    --accent: 214 13% 11%;
+    --accent-foreground: 220 9% 94%;
+
+    --destructive: 6 83% 65%;
+    --destructive-foreground: 220 12% 5%;
+    --success: 151 50% 53%;
+    --warning: 37 74% 56%;
+
+    --border: 216 12% 16%;
+    --input: 217 11% 41%;
+    --edge: 217 11% 25%;
+    --ring: 220 9% 94%;
+
+    --chart: 220 9% 94%;
+    --chart-follow-up: 217 6% 45%;
+    --chart-emergency: 6 83% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground;
+  }
+
+  .tag {
+    @apply inline-block whitespace-nowrap rounded-sm border border-edge px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.05em];
+  }
+}
